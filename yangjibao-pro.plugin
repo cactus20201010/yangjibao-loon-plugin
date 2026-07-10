@@ -1,0 +1,13 @@
+#!name=养基宝 Pro
+#!desc=伪装 VIP 会员并去除应用内广告推广；由 Quantumult X 覆写转换。
+#!author=ddgksf2013
+#!homepage=https://ddgksf2013.top/
+#!loon_version=3.2.4(787)
+#!tag=会员解锁,去广告
+
+[Rewrite]
+^https?:\/\/(?:[A-Za-z0-9-]+\.)*yangjibao\.com\/(?:[^\/?#]+\/)*(?:account|vip_info)(?:[\/?]|$) response-body-json-jq '.data.vip_label=true|.data.vip_expiry_date="2099-12-31"|.data.is_pay=true'
+^https?:\/\/(?:[A-Za-z0-9-]+\.)*yangjibao\.com\/unify_ad(?:[\/?]|$) response-body-json-jq '.data=null'
+
+[MITM]
+hostname = yangjibao.com, *.yangjibao.com
